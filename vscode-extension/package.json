@@ -1,0 +1,79 @@
+{
+  "name": "gpu-for-hugging-face-models",
+  "displayName": "FastGPU: GPU and VRAM for Hugging Face models",
+  "description": "Hover a Hugging Face model id in your code to see the GPU memory it needs and the cheapest cloud GPU that runs it, priced live.",
+  "version": "1.0.0",
+  "publisher": "fastgpu",
+  "license": "MIT",
+  "icon": "icon.png",
+  "homepage": "https://fastgpu.co/extension",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/founden-bot/fastgpu-vram"
+  },
+  "bugs": {
+    "email": "hello@fastgpu.co"
+  },
+  "engines": {
+    "vscode": "^1.82.0"
+  },
+  "categories": [
+    "Machine Learning",
+    "Other"
+  ],
+  "keywords": [
+    "hugging face",
+    "huggingface",
+    "vram",
+    "gpu",
+    "llm",
+    "cloud gpu",
+    "transformers",
+    "vllm",
+    "gpu memory",
+    "model size"
+  ],
+  "activationEvents": [
+    "onLanguage:python",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact",
+    "onLanguage:yaml",
+    "onLanguage:json",
+    "onLanguage:jsonc",
+    "onLanguage:toml",
+    "onLanguage:markdown",
+    "onLanguage:shellscript",
+    "onLanguage:dockerfile",
+    "onLanguage:go",
+    "onLanguage:rust",
+    "onLanguage:julia",
+    "onLanguage:r",
+    "onLanguage:plaintext"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "fastgpu.lookup",
+        "title": "GPU for a Hugging Face model",
+        "category": "FastGPU"
+      }
+    ],
+    "configuration": {
+      "title": "FastGPU",
+      "properties": {
+        "fastgpu.hover.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the GPU a Hugging Face model needs when you hover its id (sends the hovered id to fastgpu.co)."
+        }
+      }
+    }
+  },
+  "galleryBanner": {
+    "color": "#2684FF",
+    "theme": "dark"
+  }
+}
