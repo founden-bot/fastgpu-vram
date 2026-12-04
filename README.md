@@ -56,3 +56,9 @@ claude mcp add --transport http fastgpu https://fastgpu.co/api/mcp
 - Hugging Face Space: [fastgpu/vram-and-gpu-cost-calculator](https://huggingface.co/spaces/fastgpu/vram-and-gpu-cost-calculator)
 - Free API & OpenAPI Docs: [fastgpu.co/docs](https://fastgpu.co/docs)
 - Open GPU Price Dataset: [fastgpu/cloud-gpu-prices](https://huggingface.co/datasets/fastgpu/cloud-gpu-prices)
+
+## Extensions
+- [browser-extension/](browser-extension/): the same answer at the top of every model page on huggingface.co (Chrome, Edge, Brave, Firefox).
+- [vscode-extension/](vscode-extension/): hover a model id in VS Code, Cursor or Windsurf to see the GPU memory it needs and the cheapest cloud GPU that holds it.
+
+Both read FastGPU's keyless API, `https://fastgpu.co/api/v1/model-fit?model=<org>/<name>`. Install links: https://fastgpu.co/extension
