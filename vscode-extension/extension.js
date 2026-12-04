@@ -3,7 +3,8 @@
 // cheapest cloud GPU setup that holds it, priced live by FastGPU (https://fastgpu.co).
 //
 // It reads one keyless endpoint, https://fastgpu.co/api/v1/model-fit?model=<org>/<name>&src=vscode, for the id under
-// the pointer and nothing else: no telemetry, no account, no file contents sent. Answers are kept for 10 minutes, and an
+// the pointer and nothing else: no telemetry, no account, no file contents sent. It asks only about an id on a line that
+// reads like model code (or a huggingface.co address), so an import path or a team/project name never leaves the editor. Answers are kept for 10 minutes, and an
 // id the Hub does not know is remembered as such, so a path that only looks like an id is asked about once.
 "use strict";
 
@@ -22,6 +23,18 @@ const NOT_AN_ORG = new Set([
 ]);
 // A name ending like a file is a path, not a model.
 const FILE_END = /\.(py|ipynb|js|mjs|cjs|ts|tsx|jsx|json|jsonl|ya?ml|toml|md|txt|csv|tsv|sh|html?|css|png|jpe?g|gif|svg|lock|cfg|ini|env|log|safetensors|bin|gguf|pt|pth|ckpt|onnx|zip|tar|gz)$/i;
+
+// Words that say a line (or the few above it) is about a model, so an id-shaped string there is worth asking about.
+// Anything else (an import path, a folder, a "team/project" name) is never sent anywhere.
+const MODEL_CONTEXT = /model|pretrained|hugging ?face|hf\.co|hf_|hub|repo_?id|checkpoint|vllm|sglang|serve|ollama|llama|pipeline|tokenizer|lora|adapter|quant|gguf|awq|weights|transformers|diffusers|mlx/i;
+
+function aboutAModel(document, line, viaAddress) {
+  if (viaAddress) return true;
+  for (let i = line; i >= Math.max(0, line - 3); i--) {
+    if (MODEL_CONTEXT.test(document.lineAt(i).text)) return true;
+  }
+  return false;
+}
 
 const cache = new Map(); // id -> { at, answer } (answer null: not a model the Hub knows)
 
@@ -43,7 +56,7 @@ function candidateAt(line, character) {
       if (before === "/" || before === "." || before === "~" || before === "\\" || after === "/" || after === "\\") return null;
       if (/^\d+$/.test(org) && /^\d+$/.test(name)) return null; // a fraction or a date, not an id
     }
-    return { id: `${org}/${name}`, range: new vscode.Range(0, start, 0, end) };
+    return { id: `${org}/${name}`, viaAddress, range: new vscode.Range(0, start, 0, end) };
   }
   return null;
 }
@@ -110,7 +123,7 @@ const provider = {
     const lineText = document.lineAt(position.line).text;
     if (lineText.length > 2000) return undefined;
     const hit = candidateAt(lineText, position.character);
-    if (!hit) return undefined;
+    if (!hit || !aboutAModel(document, position.line, hit.viaAddress)) return undefined;
     const answer = await ask(hit.id);
     if (!answer || !Array.isArray(answer.rows) || answer.rows.length === 0) return undefined;
     const range = new vscode.Range(position.line, hit.range.start.character, position.line, hit.range.end.character);
@@ -178,4 +191,4 @@ function activate(context) {
 
 function deactivate() {}
 
-module.exports = { activate, deactivate, candidateAt };
+module.exports = { activate, deactivate, candidateAt, aboutAModel };
