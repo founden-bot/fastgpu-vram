@@ -31,8 +31,10 @@ Prices come from FastGPU's live comparison of GPU clouds, refreshed about every 
 
 ## Privacy
 The extension sends only the model id you hover (or type into the command) to FastGPU's public API,
-`https://fastgpu.co/api/v1/model-fit?model=<org>/<name>`. No file contents, no telemetry, no account. Turn the hover
-off with the setting `fastgpu.hover.enabled`.
+`https://fastgpu.co/api/v1/model-fit?model=<org>/<name>`, and it asks only about an id on a line that reads like model
+code (a model, from_pretrained, vllm, a tokenizer and the like, on that line or the three above it) or a huggingface.co
+address, so an import path or a team/project name never leaves your editor. No file contents, no telemetry, no account.
+Turn the hover off with the setting `fastgpu.hover.enabled`.
 
 ## Disclosure
 Rent links open the cloud through FastGPU, and the clouds they open pay FastGPU a referral fee. The price you pay is the
