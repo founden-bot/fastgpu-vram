@@ -5,7 +5,7 @@
  * It reads one thing from the page, the model id in the address (org/name), and asks FastGPU's public API
  * (https://fastgpu.co/api/v1/model-fit) about it: no account, no cookies, nothing else from the page or the browser.
  * The answer is drawn in a shadow root, so the page's styles and ours never mix. Rent links open the cloud through
- * FastGPU's counted redirect, and the clouds they open pay FastGPU a referral fee, which the panel says.
+ * FastGPU's counted redirect; the panel's foot carries the one partner-link line.
  */
 (function () {
   "use strict";
@@ -175,7 +175,7 @@
         "more",
       ),
     );
-    card.appendChild(el("div", { class: "foot", text: "Live prices by FastGPU · Rent links pay FastGPU a referral fee" }));
+    card.appendChild(el("div", { class: "foot", text: "Live prices by FastGPU. Some of the links are from our partners. We might earn a commission if you click one." }));
     return card;
   }
 

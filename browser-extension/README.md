@@ -16,7 +16,6 @@ Store listings (Firefox Add-ons, Chrome Web Store) are linked from https://fastg
 Runs only on huggingface.co. It reads the model id from the page address and asks FastGPU's public API
 (`https://fastgpu.co/api/v1/model-fit?model=<org>/<name>`) about that model. No cookies, no account, nothing else read.
 
-Rent links open the cloud through FastGPU, and the clouds they open pay FastGPU a referral fee. The price you pay is the
-cloud's own.
+Some of the links are from our partners. We might earn a commission if you click one.
 
 License: MIT

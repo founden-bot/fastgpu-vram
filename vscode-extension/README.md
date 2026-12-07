@@ -37,8 +37,7 @@ address, so an import path or a team/project name never leaves your editor. No f
 Turn the hover off with the setting `fastgpu.hover.enabled`.
 
 ## Disclosure
-Rent links open the cloud through FastGPU, and the clouds they open pay FastGPU a referral fee. The price you pay is the
-cloud's own.
+Some of the links are from our partners. We might earn a commission if you click one.
 
 ## Also
 The [FastGPU browser extension](https://fastgpu.co/extension) shows the same answer at the top of every model page on

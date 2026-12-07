@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "FastGPU: GPU and VRAM for Hugging Face models",
   "short_name": "FastGPU",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "On every Hugging Face model page: the GPU memory the model needs and the cheapest cloud GPU that runs it, priced live.",
   "homepage_url": "https://fastgpu.co/extension",
   "icons": {

@@ -113,7 +113,7 @@ function hoverFor(answer) {
   md.appendMarkdown(
     `\n[Full breakdown on fastgpu.co](${answer.page_url}): longer context, many requests at once, fine-tuning, every cloud that fits.\n\n`,
   );
-  md.appendMarkdown(`_Inference at ${answer.context_tokens ?? 4096} tokens of context. Rent links pay FastGPU a referral fee; the price is the cloud's own._`);
+  md.appendMarkdown(`_Inference at ${answer.context_tokens ?? 4096} tokens of context. Some of the links are from our partners. We might earn a commission if you click one._`);
   return md;
 }
 
@@ -174,7 +174,7 @@ async function lookup() {
   items.push({ label: "Full breakdown on fastgpu.co", description: answer.name || answer.model, url: answer.page_url });
   const pick = await vscode.window.showQuickPick(items, {
     title: `${answer.model}: GPU to run it, live prices`,
-    placeHolder: "Rent links pay FastGPU a referral fee; the price is the cloud's own",
+    placeHolder: "Open the setup or the full breakdown",
   });
   if (pick && pick.url) vscode.env.openExternal(vscode.Uri.parse(pick.url));
 }
