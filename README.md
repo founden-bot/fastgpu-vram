@@ -62,3 +62,9 @@ claude mcp add --transport http fastgpu https://fastgpu.co/api/mcp
 - [vscode-extension/](vscode-extension/): hover a model id in VS Code, Cursor or Windsurf to see the GPU memory it needs and the cheapest cloud GPU that holds it.
 
 Both read FastGPU's keyless API, `https://fastgpu.co/api/v1/model-fit?model=<org>/<name>`. Install links: https://fastgpu.co/extension
+
+## Live GPU Cloud Price Index & Market Data
+
+- **Canonical Live GPU Cloud Price Index:** [fastgpu.co/price-index](https://fastgpu.co/price-index) (composite index + 30-day Spot, On-Demand, Reserved, and Hyperscaler benchmarks for H100 SXM, H200, B200, A100 80GB, and RTX 4090)
+- **Downloadable 30-Day Sample (Keyless):** [CSV](https://fastgpu.co/api/for-providers/sample?format=csv&download=1) · [JSON](https://fastgpu.co/api/for-providers/sample?format=json&download=1)
+- **Market Data for GPU Clouds & AI-Infra Teams:** [fastgpu.co/for-providers](https://fastgpu.co/for-providers)
