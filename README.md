@@ -1,81 +1,97 @@
-# FastGPU VRAM Calculator CLI & Live Model Card Badges
+# Open-Model VRAM Calculator & Live Cloud GPU CLI
 
-Calculate exact GPU memory (VRAM) requirements for any public Hugging Face model (LLMs, vision-language, ComfyUI/Flux image, and Wan/Hunyuan/LTX video models) and find live, in-stock cloud GPU rental setups across 45+ GPU clouds. Powered by [FastGPU](https://fastgpu.co/vram-calculator)'s free, keyless API and MCP server.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24800369.svg)](https://doi.org/10.5281/zenodo.24800369)
+
+Zero-dependency Python 3 CLI and live Markdown SVG badges to size VRAM requirements for any open-weight Hugging Face model and match it against live, verified in-stock cloud GPU prices across 45+ clouds (H100, H200, B200, A100, L40S, MI300X, RTX 5090, RTX 4090).
+
+Powered by the free, keyless [FastGPU API](https://fastgpu.co/docs), the daily-updated [Open Model VRAM Requirements Dataset (CC BY 4.0)](https://huggingface.co/datasets/fastgpu/open-model-vram-requirements), and the citable [Zenodo archive](https://zenodo.org/records/24800369).
+
+## Live Open-Model VRAM & Price Badges (LLMs, Image, Video & ComfyUI)
+
+Click any badge to open the full precision breakdown (BF16/FP16, FP8/INT8, INT4/Q4), zero-OOM sizing, and verified in-stock cloud GPU prices:
+
+### Open-Weight LLMs
+
+| Model | Live VRAM & Cheapest Cloud GPU | Dedicated GPU Guide |
+| --- | --- | --- |
+| `Qwen/Qwen4-35B-A3B` | [![Qwen4-35B-A3B VRAM](https://fastgpu.co/badge/model/Qwen/Qwen4-35B-A3B.svg)](https://fastgpu.co/vram-calculator/Qwen/Qwen4-35B-A3B?utm_source=github&utm_medium=badge&utm_campaign=open-model-vram-cli) | [Best GPU for Qwen4-35B-A3B](https://fastgpu.co/best-gpu-for/qwen4-35b-a3b?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) |
+| `Qwen/Qwen3-32B` | [![Qwen3-32B VRAM](https://fastgpu.co/badge/model/Qwen/Qwen3-32B.svg)](https://fastgpu.co/vram-calculator/Qwen/Qwen3-32B?utm_source=github&utm_medium=badge&utm_campaign=open-model-vram-cli) | [Best GPU for Qwen3 32B](https://fastgpu.co/best-gpu-for/qwen3-32b?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) |
+| `deepseek-ai/DeepSeek-R1-Distill-Llama-70B` | [![DeepSeek-R1-70B VRAM](https://fastgpu.co/badge/model/deepseek-ai/DeepSeek-R1-Distill-Llama-70B.svg)](https://fastgpu.co/vram-calculator/deepseek-ai/DeepSeek-R1-Distill-Llama-70B?utm_source=github&utm_medium=badge&utm_campaign=open-model-vram-cli) | [Best GPU for DeepSeek-R1 70B](https://fastgpu.co/best-gpu-for/deepseek-r1-70b?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) |
+| `meta-llama/Llama-3.3-70B-Instruct` | [![Llama-3.3-70B VRAM](https://fastgpu.co/badge/model/meta-llama/Llama-3.3-70B-Instruct.svg)](https://fastgpu.co/vram-calculator/meta-llama/Llama-3.3-70B-Instruct?utm_source=github&utm_medium=badge&utm_campaign=open-model-vram-cli) | [Best GPU for Llama 3 70B](https://fastgpu.co/best-gpu-for/llama-3-70b?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) |
+| `deepseek-ai/DeepSeek-R1` | [![DeepSeek-R1 VRAM](https://fastgpu.co/badge/model/deepseek-ai/DeepSeek-R1.svg)](https://fastgpu.co/vram-calculator/deepseek-ai/DeepSeek-R1?utm_source=github&utm_medium=badge&utm_campaign=open-model-vram-cli) | [Best GPU for DeepSeek R1](https://fastgpu.co/best-gpu-for/deepseek-r1?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) |
+| `deepseek-ai/DeepSeek-V4.1-Flash-1214` | [![DeepSeek-V4.1-Flash-1214 VRAM](https://fastgpu.co/badge/model/deepseek-ai/DeepSeek-V4.1-Flash-1214.svg)](https://fastgpu.co/vram-calculator/deepseek-ai/DeepSeek-V4.1-Flash-1214?utm_source=github&utm_medium=badge&utm_campaign=open-model-vram-cli) | [Best GPU for DeepSeek V4.1 Flash](https://fastgpu.co/best-gpu-for/deepseek-v4-1-flash?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) |
+| `openai/gpt-oss-120b` | [![gpt-oss-120b VRAM](https://fastgpu.co/badge/model/openai/gpt-oss-120b.svg)](https://fastgpu.co/vram-calculator/openai/gpt-oss-120b?utm_source=github&utm_medium=badge&utm_campaign=open-model-vram-cli) | [Best GPU for gpt-oss-120b](https://fastgpu.co/best-gpu-for/gpt-oss-120b?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) |
+
+### Open-Weight Image, Video & ComfyUI Models
+
+| Model | Live VRAM & Cheapest Cloud GPU | Dedicated GPU Guide |
+| --- | --- | --- |
+| `black-forest-labs/FLUX.1-dev` | [![FLUX.1-dev VRAM](https://fastgpu.co/badge/model/black-forest-labs/FLUX.1-dev.svg)](https://fastgpu.co/vram-calculator/black-forest-labs/FLUX.1-dev?utm_source=github&utm_medium=badge&utm_campaign=open-model-vram-cli) | [Best GPU for Flux](https://fastgpu.co/best-gpu-for/flux?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) · [ComfyUI](https://fastgpu.co/best-gpu-for/comfyui?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) |
+| `black-forest-labs/FLUX.2-dev` | [![FLUX.2-dev VRAM](https://fastgpu.co/badge/model/black-forest-labs/FLUX.2-dev.svg)](https://fastgpu.co/vram-calculator/black-forest-labs/FLUX.2-dev?utm_source=github&utm_medium=badge&utm_campaign=open-model-vram-cli) | [Best GPU for FLUX.2 Dev](https://fastgpu.co/best-gpu-for/flux-2?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) |
+| `Wan-AI/Wan2.2-T2V-A14B` | [![Wan2.2-T2V-A14B VRAM](https://fastgpu.co/badge/model/Wan-AI/Wan2.2-T2V-A14B.svg)](https://fastgpu.co/vram-calculator/Wan-AI/Wan2.2-T2V-A14B?utm_source=github&utm_medium=badge&utm_campaign=open-model-vram-cli) | [Best GPU for Wan 2.2](https://fastgpu.co/best-gpu-for/wan-2-2?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) |
+| `tencent/HunyuanVideo-1.5` | [![HunyuanVideo-1.5 VRAM](https://fastgpu.co/badge/model/tencent/HunyuanVideo-1.5.svg)](https://fastgpu.co/vram-calculator/tencent/HunyuanVideo-1.5?utm_source=github&utm_medium=badge&utm_campaign=open-model-vram-cli) | [Best GPU for HunyuanVideo](https://fastgpu.co/best-gpu-for/hunyuan-video?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) |
+| `Lightricks/LTX-2` | [![LTX-2 VRAM](https://fastgpu.co/badge/model/Lightricks/LTX-2.svg)](https://fastgpu.co/vram-calculator/Lightricks/LTX-2?utm_source=github&utm_medium=badge&utm_campaign=open-model-vram-cli) | [Best GPU for LTX-2 / LTX-Video](https://fastgpu.co/best-gpu-for/ltx-video?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) |
+| `Qwen/Qwen-Image` | [![Qwen-Image VRAM](https://fastgpu.co/badge/model/Qwen/Qwen-Image.svg)](https://fastgpu.co/vram-calculator/Qwen/Qwen-Image?utm_source=github&utm_medium=badge&utm_campaign=open-model-vram-cli) | [AI Image Cost per GPU](https://fastgpu.co/ai-image-cost?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) |
+
+### Embed a live badge in any model card or README
+
+Replace `<org>/<repo>` with any public Hugging Face model ID (no API key or build step required):
+
+```markdown
+[![VRAM & GPU Price](https://fastgpu.co/badge/model/mistralai/NemoChonk-Nano-95B-A7B-Preview.svg)](https://fastgpu.co/vram-calculator/mistralai/NemoChonk-Nano-95B-A7B-Preview)
+```
 
 ## Quick Start (Zero Dependencies)
 
-Requires Python 3.8+ (standard library only, no API key):
+Requires only Python 3.10+ standard library (no `pip install` needed):
 
 ```bash
-curl -sO https://raw.githubusercontent.com/founden-bot/fastgpu-vram/main/fastgpu_vram.py
-python3 fastgpu_vram.py Qwen/Qwen3-32B
-python3 fastgpu_vram.py black-forest-labs/FLUX.1-dev --budget 1.00
-python3 fastgpu_vram.py Wan-AI/Wan2.2-T2V-A14B
-python3 fastgpu_vram.py tencent/HunyuanVideo-1.5
-python3 fastgpu_vram.py Lightricks/LTX-2
-python3 fastgpu_vram.py deepseek-ai/DeepSeek-R1-Distill-Llama-70B
-python3 fastgpu_vram.py meta-llama/Llama-3.3-70B-Instruct
+# Size FLUX.1-dev, Wan 2.2, HunyuanVideo 1.5 or LTX-2 and show verified in-stock GPUs
+python3 vram_match.py Wan-AI/Wan2.2-T2V-A14B --rent-now --signup-credit
+python3 vram_match.py tencent/HunyuanVideo-1.5 --rent-now
+python3 vram_match.py black-forest-labs/FLUX.1-dev --precision fp8 --rent-now
+
+# Size DeepSeek-R1 70B or Llama 3.3 70B at 4-bit with a $1.50/hr budget
+python3 vram_match.py deepseek-ai/DeepSeek-R1-Distill-Llama-70B --precision q4 --budget 1.50 --rent-now
+
+# Price DeepSeek-V4.1-Flash with Engram tables offloaded to host CPU RAM (cuts GPU VRAM ~40%)
+python3 vram_match.py deepseek-ai/DeepSeek-V4.1-Flash-1214 --precision int4 --engram-placement host
+
+# Match raw VRAM requirement (e.g. 48 GB) with JSON output
+python3 vram_match.py --vram 48 --budget 1.00 --rent-now --json
 ```
 
-## Live VRAM & GPU Price Badges for Model Cards / READMEs
+## Use Inside AI Coding Assistants (Zero Auth)
 
-Drop a live, hourly-refreshed SVG badge into any Hugging Face model card or GitHub README:
+FastGPU also exposes a free remote MCP server (`https://fastgpu.co/api/mcp`, Official MCP Registry `co.fastgpu/fastgpu` v1.6.0) with `list_gpu_prices`, `match_workload`, `estimate_finetune_cost` (backed by real measured 8-GPU speeds), `plan_gpu_job`, `price_gpu_cluster`, and `check_gpu_quote`:
 
-```markdown
-[![Qwen3-32B VRAM & live GPU rental price on FastGPU](https://fastgpu.co/badge/model/Qwen/Qwen3-32B.svg)](https://fastgpu.co/vram-calculator/Qwen/Qwen3-32B)
-```
-
-Replace `Qwen/Qwen3-32B` with any public Hugging Face `<org>/<model>` repo id (works for LLMs, VLMs, diffusion, and video models):
-
-| Model | Live Badge | Calculator & GPU Guide |
-| --- | --- | --- |
-| FLUX.1-dev (ComfyUI) | [![FLUX.1-dev](https://fastgpu.co/badge/model/black-forest-labs/FLUX.1-dev.svg)](https://fastgpu.co/vram-calculator/black-forest-labs/FLUX.1-dev) | [Size & rent](https://fastgpu.co/vram-calculator/black-forest-labs/FLUX.1-dev) · [ComfyUI guide](https://fastgpu.co/best-gpu-for/comfyui) |
-| FLUX.2-dev (32B) | [![FLUX.2-dev](https://fastgpu.co/badge/model/black-forest-labs/FLUX.2-dev.svg)](https://fastgpu.co/vram-calculator/black-forest-labs/FLUX.2-dev) | [Size & rent](https://fastgpu.co/vram-calculator/black-forest-labs/FLUX.2-dev) · [FLUX.2 guide](https://fastgpu.co/best-gpu-for/flux-2) |
-| Wan 2.2 A14B (Video) | [![Wan2.2-T2V-A14B](https://fastgpu.co/badge/model/Wan-AI/Wan2.2-T2V-A14B.svg)](https://fastgpu.co/vram-calculator/Wan-AI/Wan2.2-T2V-A14B) | [Size & rent](https://fastgpu.co/vram-calculator/Wan-AI/Wan2.2-T2V-A14B) · [Wan 2.2 guide](https://fastgpu.co/best-gpu-for/wan-2-2) |
-| HunyuanVideo 1.5 (8.3B) | [![HunyuanVideo-1.5](https://fastgpu.co/badge/model/tencent/HunyuanVideo-1.5.svg)](https://fastgpu.co/vram-calculator/tencent/HunyuanVideo-1.5) | [Size & rent](https://fastgpu.co/vram-calculator/tencent/HunyuanVideo-1.5) · [HunyuanVideo guide](https://fastgpu.co/best-gpu-for/hunyuan-video) |
-| LTX-2 (19B Video) | [![LTX-2](https://fastgpu.co/badge/model/Lightricks/LTX-2.svg)](https://fastgpu.co/vram-calculator/Lightricks/LTX-2) | [Size & rent](https://fastgpu.co/vram-calculator/Lightricks/LTX-2) · [LTX-2 guide](https://fastgpu.co/best-gpu-for/ltx-video) |
-| Qwen3-32B | [![Qwen3-32B](https://fastgpu.co/badge/model/Qwen/Qwen3-32B.svg)](https://fastgpu.co/vram-calculator/Qwen/Qwen3-32B) | [Size & rent](https://fastgpu.co/vram-calculator/Qwen/Qwen3-32B) · [Qwen3 32B guide](https://fastgpu.co/best-gpu-for/qwen3-32b) |
-| DeepSeek-R1 70B | [![DeepSeek-R1-70B](https://fastgpu.co/badge/model/deepseek-ai/DeepSeek-R1-Distill-Llama-70B.svg)](https://fastgpu.co/vram-calculator/deepseek-ai/DeepSeek-R1-Distill-Llama-70B) | [Size & rent](https://fastgpu.co/vram-calculator/deepseek-ai/DeepSeek-R1-Distill-Llama-70B) · [DeepSeek-R1 70B guide](https://fastgpu.co/best-gpu-for/deepseek-r1-70b) |
-| Llama 3.3 70B | [![Llama-3.3-70B](https://fastgpu.co/badge/model/meta-llama/Llama-3.3-70B-Instruct.svg)](https://fastgpu.co/vram-calculator/meta-llama/Llama-3.3-70B-Instruct) | [Size & rent](https://fastgpu.co/vram-calculator/meta-llama/Llama-3.3-70B-Instruct) · [Llama 3 70B guide](https://fastgpu.co/best-gpu-for/llama-3-70b) |
-| DeepSeek-V4.1-Flash | [![DeepSeek-V4.1-Flash](https://fastgpu.co/badge/model/deepseek-ai/DeepSeek-V4.1-Flash-1214.svg)](https://fastgpu.co/vram-calculator/deepseek-ai/DeepSeek-V4.1-Flash-1214) | [Size & rent](https://fastgpu.co/vram-calculator/deepseek-ai/DeepSeek-V4.1-Flash-1214) · [DeepSeek V4.1 guide](https://fastgpu.co/best-gpu-for/deepseek-v4-1-flash) |
-
-## Use FastGPU as an MCP Server (Claude Code, Cursor, Windsurf, VS Code)
-
-No install, no API key. Streamable HTTP endpoint: `https://fastgpu.co/api/mcp` (Official MCP Registry: `co.fastgpu/fastgpu`).
-
-**Claude Code:**
-```bash
-claude mcp add --transport http fastgpu https://fastgpu.co/api/mcp
-```
-
-**Cursor / VS Code (`mcp.json`):**
-```json
-{
-  "mcpServers": {
-    "fastgpu": {
-      "url": "https://fastgpu.co/api/mcp"
+- **Claude Code:** `/plugin install fastgpu --marketplace founden-bot/fastgpu-claude-plugin`
+- **Gemini CLI:** `gemini extensions install https://github.com/founden-bot/fastgpu-gemini`
+- **Cursor / Cline / Windsurf / Claude Desktop:**
+  ```json
+  {
+    "mcpServers": {
+      "fastgpu": { "url": "https://fastgpu.co/api/mcp" }
     }
   }
-}
-```
+  ```
 
-## Links
+## Related Open Resources
 
-- Web VRAM Calculator: [fastgpu.co/vram-calculator](https://fastgpu.co/vram-calculator)
-- Model-to-GPU Guides (LLMs, ComfyUI, Flux, Wan, HunyuanVideo, LTX): [fastgpu.co/best-gpu-for](https://fastgpu.co/best-gpu-for)
-- Timed AI Video & Image Cost per Clip: [fastgpu.co/ai-video-cost](https://fastgpu.co/ai-video-cost) · [fastgpu.co/ai-image-cost](https://fastgpu.co/ai-image-cost)
-- Hugging Face Space: [fastgpu/vram-and-gpu-cost-calculator](https://huggingface.co/spaces/fastgpu/vram-and-gpu-cost-calculator)
-- Free API & OpenAPI Docs: [fastgpu.co/docs](https://fastgpu.co/docs)
-- Open GPU Price & VRAM Datasets: [fastgpu/cloud-gpu-prices](https://huggingface.co/datasets/fastgpu/cloud-gpu-prices) · [fastgpu/open-model-vram-requirements](https://huggingface.co/datasets/fastgpu/open-model-vram-requirements)
+- **Q1 2027 Live Cloud GPU Pricing & Hyperscaler Exit**: [fastgpu.co/gpu-pricing](https://fastgpu.co/gpu-pricing?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) · [Hyperscaler vs GPU Cloud Savings Space](https://huggingface.co/spaces/fastgpu/hyperscaler-vs-gpu-cloud-calculator) · [Startup GPU Credits](https://fastgpu.co/free-gpu-credits/startups?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli)
+- **GPU Job Cost, Runtime & Spot Planner**: [fastgpu.co/gpu-job-cost-calculator](https://fastgpu.co/gpu-job-cost-calculator?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) · [Measured 8-GPU Fine-Tuning Benchmarks (CC BY 4.0)](https://huggingface.co/datasets/fastgpu/llm-finetune-gpu-benchmarks)
+- **Interactive VRAM & Cost Calculators**: [fastgpu.co/vram-calculator](https://fastgpu.co/vram-calculator?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) · [Fine-Tuning Cost Calculator](https://fastgpu.co/fine-tuning-cost-calculator?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) · [LLM Training & Inference Cost Calculator](https://fastgpu.co/tools/llm-training-inference-cost-calculator?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli)
+- **Open Model VRAM Requirements Dataset (CC BY 4.0, daily refresh)**: [huggingface.co/datasets/fastgpu/open-model-vram-requirements](https://huggingface.co/datasets/fastgpu/open-model-vram-requirements)
+- **Live Cloud GPU Prices Dataset (CC BY 4.0, daily refresh)**: [huggingface.co/datasets/fastgpu/cloud-gpu-prices](https://huggingface.co/datasets/fastgpu/cloud-gpu-prices)
+- **Interactive Hugging Face Spaces**:
+  - [VRAM & GPU Cost Calculator](https://huggingface.co/spaces/fastgpu/vram-and-gpu-cost-calculator)
+  - [LLM Inference Cost Calculator](https://huggingface.co/spaces/fastgpu/llm-inference-cost-calculator)
+  - [Fine-Tuning Cost Calculator](https://huggingface.co/spaces/fastgpu/fine-tuning-cost-calculator)
+  - [What Can My GPU Run?](https://huggingface.co/spaces/fastgpu/what-can-my-gpu-run)
+- **Public REST API & OpenAPI Docs**: [fastgpu.co/docs](https://fastgpu.co/docs)
 
-## Extensions
-- [browser-extension/](browser-extension/): the same answer at the top of every model page on huggingface.co (Chrome, Edge, Brave, Firefox).
-- [vscode-extension/](vscode-extension/): hover a model id in VS Code, Cursor or Windsurf to see the GPU memory it needs and the cheapest cloud GPU that holds it.
+*Some of the links are from our partners. We might earn a commission if you click one.*
 
-Both read FastGPU's keyless API, `https://fastgpu.co/api/v1/model-fit?model=<org>/<name>`. Install links: https://fastgpu.co/extension
+## License
 
-## Live GPU Cloud Price Index & Market Data
-
-- **Canonical Live GPU Cloud Price Index:** [fastgpu.co/price-index](https://fastgpu.co/price-index) (composite index + 30-day Spot, On-Demand, Reserved, and Hyperscaler benchmarks for H100 SXM, H200, B200, A100 80GB, and RTX 4090)
-- **Downloadable 30-Day Sample (Keyless):** [CSV](https://fastgpu.co/api/for-providers/sample?format=csv&download=1) · [JSON](https://fastgpu.co/api/for-providers/sample?format=json&download=1)
-- **Market Data for GPU Clouds & AI-Infra Teams:** [fastgpu.co/for-providers](https://fastgpu.co/for-providers)
+MIT
